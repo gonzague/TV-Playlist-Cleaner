@@ -180,6 +180,13 @@ http://example.com/stream3"""
         assert len(entries) == 1
         assert entries[0]["name"] == "TF1"
 
+    def test_blank_tvg_name_falls_back_to_display_name(self):
+        playlist = (
+            '#EXTM3U\n#EXTINF:-1 tvg-name="   " group-title="One, Two",Local, HD\n'
+            "https://example.com/live\n"
+        )
+        assert parse_m3u(playlist)[0]["name"] == "Local, HD"
+
     def test_parse_empty_playlist(self):
         """Test parsing empty playlist."""
         m3u = "#EXTM3U\n"

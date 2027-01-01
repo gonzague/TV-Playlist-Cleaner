@@ -263,8 +263,10 @@ def parse_m3u(m3u_text: str) -> List[Dict[str, str]]:
             match = re.search(r'\btvg-name="([^"]+)"', info)
             # Only commas outside quoted attributes delimit the display name.
             fields = re.split(r',(?=(?:[^"]*"[^"]*")*[^"]*$)', info, maxsplit=1)
-            name = match.group(1) if match else fields[1] if len(fields) > 1 else ""
-            entry = {"name": name.strip() or "Unknown", "info": info, "url": line}
+            name = match.group(1).strip() if match else ""
+            if not name and len(fields) > 1:
+                name = fields[1].strip()
+            entry = {"name": name or "Unknown", "info": info, "url": line}
             if directives:
                 entry["directives"] = "\n".join(directives)
             entries.append(entry)
