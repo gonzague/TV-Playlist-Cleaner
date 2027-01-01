@@ -319,6 +319,13 @@ class TestStreamValidation:
 class TestExtractResolution:
     """Test resolution extraction from quality strings."""
 
+    def test_explicit_dimensions_override_height_estimate(self):
+        """Do not apply a 16:9 estimate to explicit 4:3 dimensions."""
+        assert extract_resolution_from_quality("640x480p") == {
+            "width": 640,
+            "height": 480,
+        }
+
     def test_extract_720p(self):
         """Test extraction of 720p resolution."""
         result = extract_resolution_from_quality("720p")

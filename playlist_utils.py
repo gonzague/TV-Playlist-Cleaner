@@ -697,6 +697,15 @@ def extract_resolution_from_quality(quality_str: str) -> Dict[str, int]:
         >>> extract_resolution_from_quality("720p")
         {'width': 1280, 'height': 720}
     """
+    # Try to extract explicit dimensions like "1920x1080"
+    dimension_pattern = r"(\d+)x(\d+)"
+    match = re.search(dimension_pattern, quality_str)
+
+    if match:
+        width = int(match.group(1))
+        height = int(match.group(2))
+        return {"width": width, "height": height}
+
     # Common quality patterns: 720p, 1080p, 480p, etc.
     resolution_pattern = r"(\d+)p"
     match = re.search(resolution_pattern, quality_str)
@@ -705,15 +714,6 @@ def extract_resolution_from_quality(quality_str: str) -> Dict[str, int]:
         height = int(match.group(1))
         # Estimate width based on common aspect ratios (16:9)
         width = int(height * 16 / 9)
-        return {"width": width, "height": height}
-
-    # Try to extract explicit dimensions like "1920x1080"
-    dimension_pattern = r"(\d+)x(\d+)"
-    match = re.search(dimension_pattern, quality_str)
-
-    if match:
-        width = int(match.group(1))
-        height = int(match.group(2))
         return {"width": width, "height": height}
 
     return {"width": 0, "height": 0}
